@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Currency Converter by scop17",
+  "version": "1.0.0",
+  "description": "A simple, open-source currency converter for over 200 currencies",
+  "permissions": [
+    "storage",
+    "contextMenus"
+  ],
+  "icons": {
+    "128": "images/logos/logo.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Currency Converter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <header>
+    <div class="logo" style="align-items: baseline; gap: 6px;">
+      <h1 style="font-size: 1rem;">Currency Converter</h1>
+      <span style="color: var(--text-secondary); font-size: 0.72rem;">by scop17</span>
+    </div>
+    <div class="header-actions">
+      <button id="settings-btn" class="icon-btn" aria-label="Settings" title="Settings"
+        style="color: var(--text-primary);">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path
+            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z">
+          </path>
+        </svg>
+      </button>
+      <a href="https://github.com/scop17/currency-converter-by-scop17" target="_blank" class="icon-btn"
+        aria-label="GitHub" title="GitHub" style="color: var(--text-primary);">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path
+            d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+          </path>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <div id="currency-list" class="currency-list">
+  </div>
+
+  <div class="bottom-actions">
+    <button id="add-currency-btn" class="primary-btn">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+    </button>
+    <button id="edit-btn" class="secondary-square-btn" title="Edit list" aria-label="Edit list">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20h9"></path>
+        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div id="currency-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2></h2>
+        <button id="close-modal-btn" class="close-btn">&times;</button>
+      </div>
+      <input type="text" id="currency-search" placeholder="">
+      <div id="modal-currency-list" class="modal-list">
+      </div>
+    </div>
+  </div>
+
+  <div id="settings-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2></h2>
+        <button id="close-settings-btn" class="close-btn">&times;</button>
+      </div>
+      <div class="settings-list">
+        <div class="setting-item">
+          <span class="setting-label"></span>
+          <div class="theme-switch-container">
+            <div class="theme-switch-slider"></div>
+            <button class="theme-btn active" data-theme="light"></button>
+            <button class="theme-btn" data-theme="dark"></button>
+          </div>
+        </div>
+
+        <div class="setting-item">
+          <span class="setting-label"></span>
+          <div class="custom-select-wrapper">
+            <button id="lang-select-trigger" class="custom-select-trigger">
+              <span class="selected-value"></span>
+              <svg class="chevron-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div id="lang-select-options" class="custom-select-options hidden">
+              <div class="custom-option selected" data-value="en">English</div>
+              <div class="custom-option" data-value="es">Español</div>
+              <div class="custom-option" data-value="pt">Português</div>
+              <div class="custom-option" data-value="fr">Français</div>
+              <div class="custom-option" data-value="de">Deutsch</div>
+              <div class="custom-option" data-value="it">Italiano</div>
+              <div class="custom-option" data-value="uk">Українська</div>
+              <div class="custom-option" data-value="ru">Русский</div>
+              <div class="custom-option" data-value="be">Беларуская</div>
+              <div class="custom-option" data-value="kk">Қазақша</div>
+              <div class="custom-option" data-value="pl">Polski</div>
+              <div class="custom-option" data-value="hi">हिन्दी</div>
+              <div class="custom-option" data-value="bn">বাংলা</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-item">
+          <div class="slider-header">
+            <span class="setting-label"></span>
+            <span id="currency-precision-val" class="slider-val">4</span>
+          </div>
+          <input type="range" id="currency-precision" min="0" max="8" value="4" class="custom-slider">
+        </div>
+
+        <div class="setting-item">
+          <div class="slider-header">
+            <span class="setting-label"></span>
+            <span id="crypto-precision-val" class="slider-val">4</span>
+          </div>
+          <input type="range" id="crypto-precision" min="0" max="8" value="4" class="custom-slider">
+        </div>
+
+        <div class="setting-item">
+          <span class="setting-label"></span>
+          <div class="num-format-grid">
+            <button class="format-btn active" data-format="1,000.00">1,000.00</button>
+            <button class="format-btn" data-format="1.000,00">1.000,00</button>
+            <button class="format-btn" data-format="1 000.00">1 000.00</button>
+            <button class="format-btn" data-format="1 000,00">1 000,00</button>
+          </div>
+        </div>
+
+        <div class="setting-item">
+          <span class="setting-label"></span>
+          <div class="theme-switch-container" id="selection-mode-container">
+            <div class="theme-switch-slider" id="selection-mode-slider"></div>
+            <button class="theme-btn active" id="selection-mode-tooltip-btn" data-mode="tooltip"></button>
+            <button class="theme-btn" id="selection-mode-context-btn" data-mode="contextMenu"></button>
+          </div>
+        </div>
+
+        <div class="setting-item">
+          <span class="setting-label"></span>
+          <div class="toggles-row" style="grid-template-columns: 1fr;">
+            <label class="toggle-container">
+              <input type="checkbox" id="toggle-symbol" checked>
+              <span class="toggle-slider"></span>
+              <span class="toggle-label"></span>
+            </label>
+            <label class="toggle-container">
+              <input type="checkbox" id="toggle-copy-symbol">
+              <span class="toggle-slider"></span>
+              <span class="toggle-label"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="translation/en.js"></script>
+  <script src="translation/fr.js"></script>
+  <script src="translation/es.js"></script>
+  <script src="translation/ru.js"></script>
+  <script src="translation/hi.js"></script>
+  <script src="translation/bn.js"></script>
+  <script src="translation/pt.js"></script>
+  <script src="translation/de.js"></script>
+  <script src="translation/it.js"></script>
+  <script src="translation/pl.js"></script>
+  <script src="translation/uk.js"></script>
+  <script src="translation/kk.js"></script>
+  <script src="translation/be.js"></script>
+  <script src="popup.js"></script>
+</body>
+
+</html>
